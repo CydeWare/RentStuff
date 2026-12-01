@@ -204,3 +204,9 @@ Demo item photos come from Unsplash. Demo prices are fictional.
 ### Marketplace UI images
 
 The UI refresh bundles the same four Unsplash photographs used by the original client so the public landing and authentication screens can render without additional image requests. The original photo identifiers are `1502920917128-1aa500764cbd` (camera), `1504280390367-361c6d9f38f4` (camping), `1608043152269-423dbba4e7e1` (speaker), and `1504148455328-c376907d081c` (tools).
+
+### Motion Lab (experimental UI branch)
+
+The Motion Lab adds an original four-photo interactive studio on the homepage. Select a collection, then press **Morph particles** to rotate a particle sculpture; press **Restore photo** to return to the photograph. On desktop you can also press and hold the photo to morph it temporarily, similar to the interaction in the supplied reference. The small arrow opens the corresponding real search results.
+
+The renderer uses Canvas 2D, sampled local photographs, a damped spring, and a projected 3D point lattice. It runs only while the studio is visible and transitioning or in particle mode, caps pixel density and adapts particle count for small screens, and tears down its observers and animation frames on unmount. CSS and Web Animations handle the remaining motion. Supported browsers also animate a product thumbnail into its detail gallery using the View Transition API. All ordinary links, images and rental flows remain usable without these effects, including with reduced-motion preferences. No new npm packages are required.

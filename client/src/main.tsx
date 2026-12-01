@@ -6,6 +6,7 @@ import { Toaster } from 'sonner';
 import { router } from './routes/router';
 import { ApiError } from './services/api';
 import './index.css';
+import './motion-lab.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams, useViewTransitionState } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { DayPicker, type DateRange as PickerRange } from 'react-day-picker';
 import 'react-day-picker/style.css';
@@ -44,13 +44,13 @@ import {
 } from '@/utils/format';
 import type { FulfillmentMethod, ListingDetail } from '@/types';
 
-function Gallery({ images, title }: { images: ListingDetail['images']; title: string }) {
+function Gallery({ images, title, sharedPhoto = false }: { images: ListingDetail['images']; title: string; sharedPhoto?: boolean }) {
   const [index, setIndex] = useState(0);
   const current = images[index];
   const go = (d: number) => setIndex((i) => (i + d + images.length) % images.length);
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-stone-100 shadow-card">
+      <div style={sharedPhoto ? { viewTransitionName: 'rentora-product-photo' } : undefined} className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-stone-100 shadow-card">
         <SafeImage key={current?.id ?? index} src={current?.imageUrl} alt={`${title} photo ${index + 1}`} className="motion-gallery-image size-full" />
         {images.length > 1 && (
           <>
@@ -342,6 +342,10 @@ function BookingPanel({ listing }: { listing: ListingDetail }) {
 
 export function ItemDetailsPage() {
   const { id = '' } = useParams();
+  const location = useLocation();
+  const sharedPhoto = useViewTransitionState(`/items/${id}`) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const preview = location.state?.rentoraPreview as { listingId?: string; image?: string | null; title?: string } | undefined;
+  const previewImage = preview?.listingId === id && typeof preview?.image === 'string' ? preview.image : null;
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toggle, pending } = useFavoriteToggle();
@@ -355,9 +359,16 @@ export function ItemDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="container-page grid gap-10 py-8 lg:grid-cols-[1.4fr_1fr]">
-        <Skeleton className="aspect-[4/3] rounded-[22px]" />
-        <Skeleton className="h-[520px]" />
+      <div className="container-page py-6 lg:py-8">
+        <div className="mb-4 h-5" aria-hidden="true" />
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          {previewImage ? (
+            <div style={sharedPhoto ? { viewTransitionName: 'rentora-product-photo' } : undefined} className="aspect-[4/3] overflow-hidden rounded-[28px] bg-stone-100 shadow-card">
+              <SafeImage src={previewImage} alt={preview?.title ?? 'Listing preview'} className="size-full" />
+            </div>
+          ) : <Skeleton className="aspect-[4/3] rounded-[28px]" />}
+          <Skeleton className="h-[520px]" />
+        </div>
       </div>
     );
   }
@@ -386,7 +397,7 @@ export function ItemDetailsPage() {
 
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="min-w-0">
-          <Gallery images={l.images} title={l.title} />
+          <Gallery images={l.images} title={l.title} sharedPhoto={sharedPhoto} />
 
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>

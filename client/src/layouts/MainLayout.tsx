@@ -1,11 +1,12 @@
-import { useEffect, useRef } from 'react';
-import { Outlet, useLocation } from 'react-router';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { Outlet, useLocation, useViewTransitionState } from 'react-router';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { useInteractiveSurfaces } from '@/motion/useInteractiveSurfaces';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
   return null;
@@ -14,10 +15,12 @@ function ScrollToTop() {
 export function MainLayout() {
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
+  const isNativeTransition = useViewTransitionState(pathname);
+  useInteractiveSurfaces(main);
 
   // Fade only the content on route changes; preserve mounted layouts, focus and sticky positioning.
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isNativeTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const animation = main.current?.animate?.([{ opacity: 0.65 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
     return () => animation?.cancel();
   }, [pathname]);

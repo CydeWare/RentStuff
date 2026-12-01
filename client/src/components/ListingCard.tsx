@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { useRef, type MouseEvent } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { Heart, MapPin, Truck } from 'lucide-react';
 import type { ListingCard as ListingCardType } from '@/types';
 import { cn } from '@/utils/cn';
@@ -10,14 +11,40 @@ import { Badge, Rating, SafeImage, Skeleton, UserAvatar } from './ui/misc';
 
 export function ListingCard({ listing, className }: { listing: ListingCardType; className?: string }) {
   const reveal = useScrollReveal<HTMLElement>();
+  const photo = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+  const destination = `/items/${listing.id}`;
+  const preview = { listingId: listing.id, image: listing.image, title: listing.title };
+
+  // Name only the clicked photo (the same listing can appear in several home sections).
+  // Unsupported browsers, modifier clicks and reduced motion keep the normal Link behavior.
+  const openListing = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+        !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !photo.current) return;
+    event.preventDefault();
+    const image = photo.current;
+    document.querySelectorAll<HTMLElement>('[data-rentora-shared-photo]').forEach(element => {
+      element.style.viewTransitionName = '';
+      element.removeAttribute('data-rentora-shared-photo');
+    });
+    image.dataset.rentoraSharedPhoto = 'true';
+    image.style.viewTransitionName = 'rentora-product-photo';
+    if (reveal.current) reveal.current.removeAttribute('data-motion-hover');
+    void navigate(destination, { state: { rentoraPreview: preview }, viewTransition: true });
+    // The original element unmounts on successful navigation; also clear on aborted navigation.
+    window.setTimeout(() => {
+      image.style.viewTransitionName = '';
+      image.removeAttribute('data-rentora-shared-photo');
+    }, 1200);
+  };
   const { toggle, pending } = useFavoriteToggle();
   const { user } = useAuth();
   const isOwn = user?.id === listing.owner.id;
 
   return (
-    <article ref={reveal} className={cn('listing-card group relative flex flex-col rounded-[24px] border border-line bg-white p-2 shadow-card', className)}>
-      <Link to={`/items/${listing.id}`} className="block overflow-hidden rounded-2xl bg-stone-100">
-        <div className="relative aspect-[4/3]">
+    <article ref={reveal} data-motion-surface className={cn('listing-card group relative flex flex-col rounded-[24px] border border-line bg-white p-2 shadow-card', className)}>
+      <Link to={destination} state={{ rentoraPreview: preview }} onClick={openListing} className="block overflow-hidden rounded-2xl bg-stone-100">
+        <div ref={photo} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
           <SafeImage src={listing.image} alt={listing.title} className="size-full transition-transform duration-500 group-hover:scale-[1.065]" />
           <div className="absolute left-3 top-3 flex gap-1.5">
             {listing.availableToday ? (
@@ -45,7 +72,7 @@ export function ListingCard({ listing, className }: { listing: ListingCardType; 
           <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-brand-700">{listing.category.name}</p>
           <Rating value={listing.ratingAvg} count={listing.reviewCount} />
         </div>
-        <Link to={`/items/${listing.id}`} className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug hover:text-brand-800">
+        <Link to={destination} state={{ rentoraPreview: preview }} onClick={openListing} className="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug hover:text-brand-800">
           {listing.title}
         </Link>
         <p className="mt-1 flex items-center gap-1 text-sm text-muted">

@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
   ArrowUpRight,
-  Sparkles,
   BadgeCheck,
   CalendarDays,
   CheckCircle2,
@@ -21,6 +20,7 @@ import {
 import { listingApi } from '@/services/endpoints';
 import { useCategories } from '@/hooks/useMeta';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { ParticleShowcase } from '@/components/ParticleShowcase';
 import { usePreferences } from '@/store/preferences';
 import { CategoryIcon, LocationSelect } from '@/components/common';
 import { ListingCard, ListingCardSkeleton, ListingGrid } from '@/components/ListingCard';
@@ -72,31 +72,6 @@ function HeroSearch() {
         <Search /> Search
       </Button>
     </form>
-  );
-}
-
-function HeroVisual() {
-  return (
-    <div className="hero-visual" aria-hidden="true">
-      <div className="hero-orbit" />
-      <div className="hero-photo hero-photo-main">
-        <img src="/images/camera.jpg" alt="" fetchPriority="high" />
-        <div className="hero-photo-label"><span>01 / CREATE</span><strong>Capture more.</strong></div>
-      </div>
-      <div className="hero-photo hero-photo-camp">
-        <img src="/images/camp.jpg" alt="" />
-        <div className="hero-photo-label"><span>02 / EXPLORE</span><strong>Go somewhere new.</strong></div>
-      </div>
-      <div className="hero-photo hero-photo-speaker">
-        <img src="/images/speaker.jpg" alt="" />
-        <div className="hero-photo-label"><span>03 / PLAY</span><strong>Make memories.</strong></div>
-      </div>
-      <div className="hero-sticker">
-        <Sparkles className="size-5" />
-        <span>More experiences.<br /><strong>Less stuff.</strong></span>
-      </div>
-      <div className="hero-caption"><span className="size-2 rounded-full bg-lime-300" /> A little more access. A lot more possibility.</div>
-    </div>
   );
 }
 
@@ -181,9 +156,8 @@ export function HomePage() {
               <MapPin className="size-3.5" /> Now in Jakarta & Jabodetabek
             </p>
             <h1 className="mt-6 max-w-xl text-[2.65rem] font-extrabold leading-[1.02] tracking-[-0.06em] sm:text-6xl xl:text-[4.15rem]">
-              Live more.
-              <br />
-              <span className="hero-emphasis text-lime-300">Own less.</span>
+              <span className="hero-headline-line"><span>Live more.</span></span>
+              <span className="hero-headline-line"><span className="hero-emphasis text-lime-300">Own less.</span></span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
               Rent cameras, camping gear, tools and more from people nearby. Make room for new experiences — and extra income.
@@ -201,7 +175,7 @@ export function HomePage() {
               </span>
             </div>
           </div>
-          <HeroVisual />
+          <ParticleShowcase />
         </div>
       </section>
 
@@ -214,7 +188,7 @@ export function HomePage() {
                 <Link
                   key={c.id}
                   to={`/explore?category=${c.slug}`}
-                  className="category-tile group relative flex min-h-36 flex-col items-start rounded-[22px] border border-line bg-white p-4 shadow-card" style={{ "--tile-delay": `${i * 45}ms` } as React.CSSProperties}
+                  data-motion-surface className="category-tile group relative flex min-h-36 flex-col items-start rounded-[22px] border border-line bg-white p-4 shadow-card" style={{ "--tile-delay": `${i * 45}ms` } as React.CSSProperties}
                 >
                   <span className="category-symbol flex size-12 items-center justify-center rounded-2xl">
                     <CategoryIcon name={c.icon} className="size-6" />
@@ -246,7 +220,7 @@ export function HomePage() {
         <div className="rounded-[32px] border border-line bg-brand-50/70 px-6 py-12 sm:px-10">
           <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">How renting works</h2>
           <p className="mx-auto mt-2 max-w-lg text-center text-muted">From search to return in five simple steps.</p>
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="motion-roadmap mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map((s, i) => (
               <li key={s.title} className="motion-step relative text-center" style={{ "--motion-delay": `${i * 90}ms` } as React.CSSProperties}>
                 <span className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-brand-100 bg-white text-brand-700 shadow-card">
@@ -309,7 +283,7 @@ export function HomePage() {
       <Section title="Built on trust" subtitle="Renting from strangers should feel safe. Here's how we help.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map((t, i) => (
-            <div key={t.title} style={{ "--motion-delay": `${i * 75}ms` } as React.CSSProperties} className="motion-trust rounded-[24px] border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+            <div key={t.title} data-motion-surface style={{ "--motion-delay": `${i * 75}ms` } as React.CSSProperties} className="motion-trust rounded-[24px] border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <t.icon className="size-7 text-brand-700" />
               <h3 className="mt-4 font-bold">{t.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.text}</p>
