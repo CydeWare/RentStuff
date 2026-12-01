@@ -175,7 +175,7 @@ export function ExplorePage() {
 
   return (
     <div className="container-page py-6 sm:py-9">
-      <section className="explore-banner mb-6 rounded-[28px] border border-brand-100 px-5 py-6 sm:px-8 sm:py-8">
+      <section className="explore-banner motion-inline mb-6 rounded-[28px] border border-brand-100 px-5 py-6 sm:px-8 sm:py-8">
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-brand-700"><Compass className="size-4" /> Discover & rent</p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-[-.045em] sm:text-4xl">Find your next rental.</h1>
         <p className="mb-6 mt-2 text-muted">Everything you need, right when you need it.</p>
@@ -216,11 +216,11 @@ export function ExplorePage() {
 
       </section>
       <div className="flex gap-2 overflow-x-auto pb-3" aria-label="Filter by category">
-        <button type="button" aria-pressed={!search.category} onClick={() => update({ category: null })} className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${!search.category ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white hover:border-brand-300'}`}>
+        <button type="button" aria-pressed={!search.category} onClick={() => update({ category: null })} className={`motion-filter flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${!search.category ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white hover:border-brand-300'}`}>
           <Grid2X2 className="size-4" /> All items
         </button>
         {categories.map((c) => (
-          <button type="button" key={c.id} aria-pressed={search.category === c.slug} onClick={() => update({ category: search.category === c.slug ? null : c.slug })} className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${search.category === c.slug ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white hover:border-brand-300'}`}>
+          <button type="button" key={c.id} aria-pressed={search.category === c.slug} onClick={() => update({ category: search.category === c.slug ? null : c.slug })} className={`motion-filter flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${search.category === c.slug ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white hover:border-brand-300'}`}>
             <CategoryIcon name={c.icon} className="size-4" /> {c.name}
           </button>
         ))}
@@ -252,12 +252,12 @@ export function ExplorePage() {
               )}
             </p>
             {activeFilters > 0 && (
-              <button type="button" className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>
+              <button type="button" className="motion-inline inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>
                 {activeFilters} filter{activeFilters === 1 ? '' : 's'} <X className="size-3" />
               </button>
             )}
             {search.q && (
-              <button className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold" onClick={() => update({ q: null })}>
+              <button className="motion-inline inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold" onClick={() => update({ q: null })}>
                 Clear search <X className="size-3" />
               </button>
             )}
@@ -283,7 +283,7 @@ export function ExplorePage() {
               }
             />
           ) : (
-            <div className={isFetching ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
+            <div aria-busy={isFetching} className={isFetching ? 'opacity-60 transition-opacity duration-300' : 'transition-opacity duration-300'}>
               <ListingGrid className="xl:grid-cols-3">
                 {data?.items.map((l) => (
                   <ListingCard key={l.id} listing={l} />

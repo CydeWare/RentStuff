@@ -29,14 +29,14 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: Rea
     <div className="grid min-h-dvh bg-white lg:grid-cols-[1fr_1fr]">
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <Logo />
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
+        <div className="motion-auth mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
           <h1 className="text-4xl font-extrabold tracking-[-.045em]">{title}</h1>
           <p className="mt-2 text-muted">{subtitle}</p>
           <div className="mt-8">{children}</div>
         </div>
       </div>
       <div className="relative m-4 hidden overflow-hidden rounded-[32px] bg-brand-900 lg:block">
-        <img src="/images/camp.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+        <img src="/images/camp.jpg" alt="" className="motion-auth-image absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/30 to-transparent" />
         <div className="absolute bottom-12 left-12 right-12 animate-fade-in text-white">
           <p className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-lime-300">The good kind of sharing</p>

@@ -11,7 +11,7 @@ export function DropdownContent({ className, align = 'end', ...props }: React.Co
       <DropdownPrimitive.Content
         align={align}
         sideOffset={8}
-        className={cn('z-50 min-w-56 rounded-2xl border border-line bg-white p-1.5 shadow-lift data-[state=open]:animate-fade-in', className)}
+        className={cn('z-50 min-w-56 rounded-2xl border border-line bg-white p-1.5 shadow-lift motion-dropdown', className)}
         {...props}
       />
     </DropdownPrimitive.Portal>
@@ -25,7 +25,7 @@ export const DropdownItem = React.forwardRef<
   <DropdownPrimitive.Item
     ref={ref}
     className={cn(
-      'flex cursor-pointer select-none items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium outline-none data-[highlighted]:bg-stone-100 [&_svg]:size-4 [&_svg]:text-muted',
+      'motion-dropdown-item flex cursor-pointer select-none items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium outline-none data-[highlighted]:bg-stone-100 [&_svg]:size-4 [&_svg]:text-muted',
       className,
     )}
     {...props}

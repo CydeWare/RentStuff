@@ -5,21 +5,23 @@ import { cn } from '@/utils/cn';
 import { formatDate, formatIDR } from '@/utils/format';
 import { useFavoriteToggle } from '@/hooks/useFavorite';
 import { useAuth } from '@/hooks/useAuth';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Badge, Rating, SafeImage, Skeleton, UserAvatar } from './ui/misc';
 
 export function ListingCard({ listing, className }: { listing: ListingCardType; className?: string }) {
+  const reveal = useScrollReveal<HTMLElement>();
   const { toggle, pending } = useFavoriteToggle();
   const { user } = useAuth();
   const isOwn = user?.id === listing.owner.id;
 
   return (
-    <article className={cn('listing-card group relative flex flex-col rounded-[24px] border border-line bg-white p-2 shadow-card', className)}>
+    <article ref={reveal} className={cn('listing-card group relative flex flex-col rounded-[24px] border border-line bg-white p-2 shadow-card', className)}>
       <Link to={`/items/${listing.id}`} className="block overflow-hidden rounded-2xl bg-stone-100">
         <div className="relative aspect-[4/3]">
           <SafeImage src={listing.image} alt={listing.title} className="size-full transition-transform duration-500 group-hover:scale-[1.065]" />
           <div className="absolute left-3 top-3 flex gap-1.5">
             {listing.availableToday ? (
-              <Badge tone="green" className="bg-white/95 text-brand-800 shadow-sm"><span className="size-1.5 rounded-full bg-brand-500" /> Available now</Badge>
+              <Badge tone="green" className="bg-white/95 text-brand-800 shadow-sm"><span className="availability-dot size-1.5 rounded-full bg-brand-500" /> Available now</Badge>
             ) : (
               <Badge tone="dark">From {formatDate(listing.availableFrom!, 'd MMM')}</Badge>
             )}
@@ -57,7 +59,7 @@ export function ListingCard({ listing, className }: { listing: ListingCardType; 
         </p>
         <div className="mt-4 flex flex-1 items-end justify-between gap-2 border-t border-line pt-3">
           <p>
-            <span className="text-lg font-extrabold tracking-tight text-brand-800">{formatIDR(listing.dailyPrice)}</span>
+            <span className="listing-price text-lg font-extrabold tracking-tight text-brand-800">{formatIDR(listing.dailyPrice)}</span>
             <span className="text-sm text-muted"> /day</span>
           </p>
           <Link to={`/users/${listing.owner.id}`} className="flex items-center gap-1.5 text-xs text-muted hover:text-ink" title={listing.owner.name}>

@@ -51,13 +51,13 @@ function Gallery({ images, title }: { images: ListingDetail['images']; title: st
   return (
     <div>
       <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-stone-100 shadow-card">
-        <SafeImage src={current?.imageUrl} alt={`${title} photo ${index + 1}`} className="size-full" />
+        <SafeImage key={current?.id ?? index} src={current?.imageUrl} alt={`${title} photo ${index + 1}`} className="motion-gallery-image size-full" />
         {images.length > 1 && (
           <>
-            <button onClick={() => go(-1)} className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow" aria-label="Previous photo">
+            <button onClick={() => go(-1)} className="motion-gallery-control absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow" aria-label="Previous photo">
               <ChevronLeft className="size-5" />
             </button>
-            <button onClick={() => go(1)} className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow" aria-label="Next photo">
+            <button onClick={() => go(1)} className="motion-gallery-control absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 shadow" aria-label="Next photo">
               <ChevronRight className="size-5" />
             </button>
             <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-xs font-semibold text-white">
@@ -72,8 +72,8 @@ function Gallery({ images, title }: { images: ListingDetail['images']; title: st
             <button
               key={img.id}
               onClick={() => setIndex(i)}
-              className={cn('size-20 shrink-0 overflow-hidden rounded-xl border-2', i === index ? 'border-brand-600' : 'border-transparent opacity-70 hover:opacity-100')}
-              aria-label={`Show photo ${i + 1}`}
+              className={cn('motion-thumbnail size-20 shrink-0 overflow-hidden rounded-xl border-2', i === index ? 'border-brand-600' : 'border-transparent opacity-70 hover:opacity-100')}
+              aria-label={`Show photo ${i + 1}`} aria-pressed={i === index}
             >
               <SafeImage src={img.imageUrl} alt="" className="size-full" />
             </button>
@@ -309,7 +309,7 @@ function BookingPanel({ listing }: { listing: ListingDetail }) {
               <AlertCircle className="mt-0.5 size-4 shrink-0" /> {quote.data.reason}
             </p>
           ) : quote.data?.breakdown ? (
-            <PriceBreakdownView breakdown={quote.data.breakdown} />
+            <PriceBreakdownView key={`${quote.data.breakdown.totalDue}-${quote.data.breakdown.rentalDays}`} breakdown={quote.data.breakdown} className="motion-inline" />
           ) : quote.isError ? (
             <p className="text-sm text-red-700">{errorMessage(quote.error)}</p>
           ) : null}

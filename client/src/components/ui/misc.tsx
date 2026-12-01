@@ -29,7 +29,7 @@ export function Badge({ className, tone, ...props }: React.HTMLAttributes<HTMLSp
 }
 
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('animate-pulse rounded-xl bg-stone-200/70', className)} {...props} />;
+  return <div className={cn('motion-skeleton rounded-xl bg-stone-200/70', className)} {...props} />;
 }
 
 export function Spinner({ className, label = 'Loading' }: { className?: string; label?: string }) {

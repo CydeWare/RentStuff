@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { listingApi } from '@/services/endpoints';
 import { useCategories } from '@/hooks/useMeta';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { usePreferences } from '@/store/preferences';
 import { CategoryIcon, LocationSelect } from '@/components/common';
 import { ListingCard, ListingCardSkeleton, ListingGrid } from '@/components/ListingCard';
@@ -100,9 +101,10 @@ function HeroVisual() {
 }
 
 function Section({ title, subtitle, action, children }: { title: string; subtitle?: string; action?: React.ReactNode; children: React.ReactNode }) {
+  const reveal = useScrollReveal<HTMLElement>();
   return (
-    <section className="container-page mt-14 sm:mt-20">
-      <div className="mb-7 flex items-end justify-between gap-4">
+    <section ref={reveal} className="motion-section container-page mt-14 sm:mt-20">
+      <div className="motion-heading mb-7 flex items-end justify-between gap-4">
         <div>
           <h2 className="text-[1.65rem] font-extrabold tracking-[-0.035em] sm:text-[2rem]">{title}</h2>
           {subtitle && <p className="mt-1.5 text-muted">{subtitle}</p>}
@@ -150,6 +152,8 @@ const TRUST = [
 ];
 
 export function HomePage() {
+  const stepsReveal = useScrollReveal<HTMLElement>();
+  const ownerReveal = useScrollReveal<HTMLElement>();
   const { city } = usePreferences();
   const { data: categories, isLoading: catsLoading } = useCategories();
   // City or province chosen in the location selector (persisted); empty = everywhere.
@@ -172,14 +176,14 @@ export function HomePage() {
       {/* Hero */}
       <section className="container-page pt-4 sm:pt-7">
         <div className="hero-panel grid items-center gap-8 rounded-[28px] px-5 py-9 sm:rounded-[36px] sm:px-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:px-12 lg:py-12">
-          <div className="hero-copy animate-fade-in">
+          <div className="hero-copy">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90">
               <MapPin className="size-3.5" /> Now in Jakarta & Jabodetabek
             </p>
             <h1 className="mt-6 max-w-xl text-[2.65rem] font-extrabold leading-[1.02] tracking-[-0.06em] sm:text-6xl xl:text-[4.15rem]">
               Live more.
               <br />
-              <span className="text-lime-300">Own less.</span>
+              <span className="hero-emphasis text-lime-300">Own less.</span>
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
               Rent cameras, camping gear, tools and more from people nearby. Make room for new experiences — and extra income.
@@ -238,13 +242,13 @@ export function HomePage() {
       </Section>
 
       {/* How it works */}
-      <section className="container-page mt-24">
+      <section ref={stepsReveal} className="motion-section container-page mt-24">
         <div className="rounded-[32px] border border-line bg-brand-50/70 px-6 py-12 sm:px-10">
           <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">How renting works</h2>
           <p className="mx-auto mt-2 max-w-lg text-center text-muted">From search to return in five simple steps.</p>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="relative text-center">
+              <li key={s.title} className="motion-step relative text-center" style={{ "--motion-delay": `${i * 90}ms` } as React.CSSProperties}>
                 <span className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-brand-100 bg-white text-brand-700 shadow-card">
                   <s.icon className="size-6" />
                 </span>
@@ -266,7 +270,7 @@ export function HomePage() {
       </Section>
 
       {/* Become an owner */}
-      <section className="container-page mt-24">
+      <section ref={ownerReveal} className="motion-owner motion-section container-page mt-24">
         <div className="grid overflow-hidden rounded-[32px] bg-brand-900 text-white lg:grid-cols-2">
           <div className="p-8 sm:p-12">
             <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white/10">
@@ -290,9 +294,9 @@ export function HomePage() {
               </Link>
             </Button>
           </div>
-          <div className="relative hidden min-h-80 lg:block">
+          <div className="owner-photo relative hidden min-h-80 overflow-hidden lg:block">
             <img src="/images/tools.jpg" alt="A cordless drill ready to rent" className="absolute inset-0 size-full object-cover" />
-            <div className="absolute bottom-8 left-8 rounded-2xl bg-white px-5 py-4 text-ink shadow-lift">
+            <div className="owner-earnings absolute bottom-8 left-8 rounded-2xl bg-white px-5 py-4 text-ink shadow-lift">
               <p className="text-xs text-muted">Example: drill rented 4 days a month</p>
               <p className="text-2xl font-extrabold">Rp160.000</p>
               <p className="text-xs text-muted">extra income every month</p>
@@ -304,8 +308,8 @@ export function HomePage() {
       {/* Trust and safety */}
       <Section title="Built on trust" subtitle="Renting from strangers should feel safe. Here's how we help.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST.map((t) => (
-            <div key={t.title} className="rounded-[24px] border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+          {TRUST.map((t, i) => (
+            <div key={t.title} style={{ "--motion-delay": `${i * 75}ms` } as React.CSSProperties} className="motion-trust rounded-[24px] border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <t.icon className="size-7 text-brand-700" />
               <h3 className="mt-4 font-bold">{t.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.text}</p>

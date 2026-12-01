@@ -5,9 +5,9 @@ import { X } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { Button } from './button';
 
-const overlay = 'fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] data-[state=open]:animate-fade-in';
+const overlay = 'fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px] motion-overlay';
 const panel =
-  'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-lift data-[state=open]:animate-fade-in max-h-[90vh] overflow-y-auto';
+  'fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-lift motion-dialog max-h-[90vh] overflow-y-auto';
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;

@@ -6,7 +6,7 @@ import { Check, ChevronDown } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 const fieldBase =
-  'w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-stone-400 transition-colors focus:border-brand-500 focus:outline-none focus:ring-3 focus:ring-brand-100 disabled:bg-stone-50 disabled:text-stone-500 aria-invalid:border-red-400 aria-invalid:ring-red-100';
+  'w-full rounded-xl border border-line bg-white px-3.5 text-sm text-ink placeholder:text-stone-400 transition duration-200 focus:border-brand-500 focus:outline-none focus:ring-3 focus:ring-brand-100 disabled:bg-stone-50 disabled:text-stone-500 aria-invalid:border-red-400 aria-invalid:ring-red-100';
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
   ({ className, ...props }, ref) => <input ref={ref} className={cn(fieldBase, 'h-11', className)} {...props} />,
@@ -60,7 +60,7 @@ export function Field({ label, htmlFor, error, hint, required, className, childr
       )}
       {children}
       {error ? (
-        <p className="text-xs font-medium text-red-600" role="alert">
+        <p className="motion-inline text-xs font-medium text-red-600" role="alert">
           {error}
         </p>
       ) : hint ? (
@@ -99,7 +99,7 @@ export const Checkbox = React.forwardRef<
     )}
     {...props}
   >
-    <CheckboxPrimitive.Indicator>
+    <CheckboxPrimitive.Indicator className="motion-check">
       <Check className="size-3.5" strokeWidth={3} />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>
