@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowRight,
+  ArrowUpRight,
+  Sparkles,
   BadgeCheck,
   CalendarDays,
   CheckCircle2,
@@ -23,10 +25,8 @@ import { CategoryIcon, LocationSelect } from '@/components/common';
 import { ListingCard, ListingCardSkeleton, ListingGrid } from '@/components/ListingCard';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/form-controls';
-import { Skeleton } from '@/components/ui/misc';
+import { EmptyState, Skeleton } from '@/components/ui/misc';
 import type { ListingCard as ListingCardType } from '@/types';
-
-const unsplash = (id: string, w = 800) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 function HeroSearch() {
   const navigate = useNavigate();
@@ -46,7 +46,7 @@ function HeroSearch() {
         if (category) params.set('category', category);
         navigate(`/explore?${params.toString()}`);
       }}
-      className="mt-8 grid gap-2 rounded-2xl border border-line bg-white p-2 shadow-lift sm:grid-cols-[1fr_1fr_auto]"
+      className="hero-search mt-7 grid gap-2 rounded-[22px] bg-white p-2.5 text-ink shadow-lift sm:grid-cols-[1fr_1fr_auto]"
     >
       <label className="relative flex items-center sm:col-span-3">
         <Search className="pointer-events-none absolute left-3.5 size-5 text-stone-400" />
@@ -76,42 +76,35 @@ function HeroSearch() {
 
 function HeroVisual() {
   return (
-    <div className="relative mx-auto hidden aspect-square w-full max-w-[520px] lg:block" aria-hidden>
-      <div className="absolute right-0 top-0 h-[62%] w-[62%] overflow-hidden rounded-[28px] shadow-lift">
-        <img src={unsplash('1502920917128-1aa500764cbd')} alt="" className="size-full object-cover" />
+    <div className="hero-visual" aria-hidden="true">
+      <div className="hero-orbit" />
+      <div className="hero-photo hero-photo-main">
+        <img src="/images/camera.jpg" alt="" fetchPriority="high" />
+        <div className="hero-photo-label"><span>01 / CREATE</span><strong>Capture more.</strong></div>
       </div>
-      <div className="absolute bottom-0 left-0 h-[58%] w-[56%] overflow-hidden rounded-[28px] shadow-lift">
-        <img src={unsplash('1504280390367-361c6d9f38f4')} alt="" className="size-full object-cover" />
+      <div className="hero-photo hero-photo-camp">
+        <img src="/images/camp.jpg" alt="" />
+        <div className="hero-photo-label"><span>02 / EXPLORE</span><strong>Go somewhere new.</strong></div>
       </div>
-      <div className="absolute bottom-[6%] right-[4%] h-[30%] w-[34%] overflow-hidden rounded-[22px] shadow-lift">
-        <img src={unsplash('1608043152269-423dbba4e7e1', 500)} alt="" className="size-full object-cover" />
+      <div className="hero-photo hero-photo-speaker">
+        <img src="/images/speaker.jpg" alt="" />
+        <div className="hero-photo-label"><span>03 / PLAY</span><strong>Make memories.</strong></div>
       </div>
-      <div className="absolute left-[2%] top-[14%] rounded-2xl border border-line bg-white px-4 py-3 shadow-lift">
-        <p className="text-xs text-muted">Canon EOS · Kebayoran Baru</p>
-        <p className="font-extrabold">
-          Rp120.000<span className="text-sm font-medium text-muted">/day</span>
-        </p>
-        <p className="mt-1 flex items-center gap-1 text-xs font-semibold">
-          <Star className="size-3.5 fill-accent-400 text-accent-400" /> 5.0 · 2 reviews
-        </p>
+      <div className="hero-sticker">
+        <Sparkles className="size-5" />
+        <span>More experiences.<br /><strong>Less stuff.</strong></span>
       </div>
-      <div className="absolute right-[38%] top-[52%] flex items-center gap-2 rounded-2xl bg-brand-700 px-4 py-3 text-white shadow-lift">
-        <CheckCircle2 className="size-5" />
-        <div>
-          <p className="text-sm font-bold">Booking accepted</p>
-          <p className="text-xs text-brand-100">Sat – Mon · Tent for 4</p>
-        </div>
-      </div>
+      <div className="hero-caption"><span className="size-2 rounded-full bg-lime-300" /> A little more access. A lot more possibility.</div>
     </div>
   );
 }
 
 function Section({ title, subtitle, action, children }: { title: string; subtitle?: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="container-page mt-20">
+    <section className="container-page mt-14 sm:mt-20">
       <div className="mb-7 flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h2>
+          <h2 className="text-[1.65rem] font-extrabold tracking-[-0.035em] sm:text-[2rem]">{title}</h2>
           {subtitle && <p className="mt-1.5 text-muted">{subtitle}</p>}
         </div>
         {action}
@@ -131,7 +124,7 @@ function ListingRow({ items, loading }: { items?: ListingCardType[]; loading: bo
       </ListingGrid>
     );
   }
-  if (!items?.length) return <p className="rounded-2xl bg-white p-8 text-center text-muted">No items here yet. Check back soon!</p>;
+  if (!items?.length) return <EmptyState icon={Search} title="No items to show yet" description="Explore the marketplace or check back for new listings." action={<Button variant="outline" asChild><Link to="/explore">Explore items <ArrowRight /></Link></Button>} />;
   return (
     <ListingGrid>
       {items.map((l) => (
@@ -177,31 +170,30 @@ export function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-gradient-to-b from-brand-50/70 to-canvas">
-        <div className="container-page grid items-center gap-12 py-14 lg:grid-cols-[1.15fr_1fr] lg:py-20">
-          <div className="animate-fade-in">
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1 text-xs font-semibold text-brand-800">
+      <section className="container-page pt-4 sm:pt-7">
+        <div className="hero-panel grid items-center gap-8 rounded-[28px] px-5 py-9 sm:rounded-[36px] sm:px-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:px-12 lg:py-12">
+          <div className="hero-copy animate-fade-in">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90">
               <MapPin className="size-3.5" /> Now in Jakarta & Jabodetabek
             </p>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-[3.4rem]">
-              Rent what you need.
+            <h1 className="mt-6 max-w-xl text-[2.65rem] font-extrabold leading-[1.02] tracking-[-0.06em] sm:text-6xl xl:text-[4.15rem]">
+              Live more.
               <br />
-              <span className="text-brand-700">Earn from what you own.</span>
+              <span className="text-lime-300">Own less.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-              Why buy something you only need for a weekend? Borrow cameras, camping gear, tools and more from people nearby, or earn extra
-              income from the things you rarely use.
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-white/75 sm:text-lg">
+              Rent cameras, camping gear, tools and more from people nearby. Make room for new experiences — and extra income.
             </p>
             <HeroSearch />
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/80 sm:text-sm">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-brand-600" /> Clear prices in Rupiah
+                <CheckCircle2 className="size-4 text-lime-300" /> Clear prices in Rupiah
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-brand-600" /> Refundable deposits
+                <CheckCircle2 className="size-4 text-lime-300" /> Refundable deposits
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-brand-600" /> Pickup or delivery
+                <CheckCircle2 className="size-4 text-lime-300" /> Pickup or delivery
               </span>
             </div>
           </div>
@@ -210,19 +202,20 @@ export function HomePage() {
       </section>
 
       {/* Categories */}
-      <Section title="Popular categories" subtitle="Everything you need, without buying it.">
+      <Section title="What are you looking for?" subtitle="Discover something for every kind of plan." action={<Link to="/explore" className="hidden items-center gap-1 text-sm font-bold text-brand-700 hover:underline sm:flex">All categories <ArrowUpRight className="size-4" /></Link>}>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {catsLoading
             ? Array.from({ length: 7 }).map((_, i) => <Skeleton key={i} className="h-32" />)
-            : categories?.map((c) => (
+            : categories?.map((c, i) => (
                 <Link
                   key={c.id}
                   to={`/explore?category=${c.slug}`}
-                  className="group flex flex-col items-start rounded-2xl border border-line bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift"
+                  className="category-tile group relative flex min-h-36 flex-col items-start rounded-[22px] border border-line bg-white p-4 shadow-card" style={{ "--tile-delay": `${i * 45}ms` } as React.CSSProperties}
                 >
-                  <span className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition-colors group-hover:bg-brand-700 group-hover:text-white">
-                    <CategoryIcon name={c.icon} className="size-5" />
+                  <span className="category-symbol flex size-12 items-center justify-center rounded-2xl">
+                    <CategoryIcon name={c.icon} className="size-6" />
                   </span>
+                  <ArrowUpRight className="absolute right-3 top-4 size-4 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-700" />
                   <span className="mt-4 font-bold leading-tight">{c.name}</span>
                   <span className="mt-0.5 text-xs text-muted">{c.listingCount} items</span>
                 </Link>
@@ -246,13 +239,13 @@ export function HomePage() {
 
       {/* How it works */}
       <section className="container-page mt-24">
-        <div className="rounded-[28px] bg-white px-6 py-12 shadow-card sm:px-10">
+        <div className="rounded-[32px] border border-line bg-brand-50/70 px-6 py-12 sm:px-10">
           <h2 className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">How renting works</h2>
           <p className="mx-auto mt-2 max-w-lg text-center text-muted">From search to return in five simple steps.</p>
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {STEPS.map((s, i) => (
               <li key={s.title} className="relative text-center">
-                <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
+                <span className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-brand-100 bg-white text-brand-700 shadow-card">
                   <s.icon className="size-6" />
                 </span>
                 <span className="mt-4 block text-xs font-bold text-brand-700">STEP {i + 1}</span>
@@ -274,7 +267,7 @@ export function HomePage() {
 
       {/* Become an owner */}
       <section className="container-page mt-24">
-        <div className="grid overflow-hidden rounded-[28px] bg-brand-800 text-white lg:grid-cols-2">
+        <div className="grid overflow-hidden rounded-[32px] bg-brand-900 text-white lg:grid-cols-2">
           <div className="p-8 sm:p-12">
             <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-white/10">
               <HandCoins className="size-6" />
@@ -298,7 +291,7 @@ export function HomePage() {
             </Button>
           </div>
           <div className="relative hidden min-h-80 lg:block">
-            <img src={unsplash('1504148455328-c376907d081c', 1000)} alt="A cordless drill ready to rent" className="absolute inset-0 size-full object-cover" />
+            <img src="/images/tools.jpg" alt="A cordless drill ready to rent" className="absolute inset-0 size-full object-cover" />
             <div className="absolute bottom-8 left-8 rounded-2xl bg-white px-5 py-4 text-ink shadow-lift">
               <p className="text-xs text-muted">Example: drill rented 4 days a month</p>
               <p className="text-2xl font-extrabold">Rp160.000</p>
@@ -312,7 +305,7 @@ export function HomePage() {
       <Section title="Built on trust" subtitle="Renting from strangers should feel safe. Here's how we help.">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map((t) => (
-            <div key={t.title} className="rounded-2xl border border-line bg-white p-6 shadow-card">
+            <div key={t.title} className="rounded-[24px] border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <t.icon className="size-7 text-brand-700" />
               <h3 className="mt-4 font-bold">{t.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted">{t.text}</p>

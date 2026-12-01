@@ -29,7 +29,7 @@ export function SideNav({
           end={end}
           className={({ isActive }) =>
             cn(
-              'flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors',
+              'flex shrink-0 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition duration-200',
               isActive ? 'bg-brand-700 text-white' : 'text-ink hover:bg-stone-100',
             )
           }
@@ -50,7 +50,8 @@ export function DashboardLayout() {
   return (
     <div className="container-page py-8 lg:py-10">
       <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="lg:sticky lg:top-24 lg:self-start lg:rounded-[24px] lg:border lg:border-line lg:bg-white lg:p-3 lg:shadow-card">
+          <p className="mb-3 hidden px-3.5 pt-2 text-xs font-bold uppercase tracking-widest text-muted lg:block">Your workspace</p>
           <SideNav items={items} badges={{ messages: counts?.messages }} />
         </aside>
         <div className="min-w-0 animate-fade-in">

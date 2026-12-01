@@ -200,3 +200,7 @@ npm test
 - **Social links:** the footer says the accounts are launching soon instead of linking to non-existent pages.
 
 Demo item photos come from Unsplash. Demo prices are fictional.
+
+### Marketplace UI images
+
+The UI refresh bundles the same four Unsplash photographs used by the original client so the public landing and authentication screens can render without additional image requests. The original photo identifiers are `1502920917128-1aa500764cbd` (camera), `1504280390367-361c6d9f38f4` (camping), `1608043152269-423dbba4e7e1` (speaker), and `1504148455328-c376907d081c` (tools).

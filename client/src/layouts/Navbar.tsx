@@ -56,7 +56,7 @@ function NavSearch() {
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search cameras, tents, drills..."
         aria-label="Search items"
-        className="h-10 w-full rounded-full border border-line bg-stone-50 pl-10 pr-4 text-sm focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-brand-100"
+        className="h-10 w-full rounded-full border border-line bg-white pl-10 pr-4 text-sm focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-3 focus:ring-brand-100"
       />
     </form>
   );
@@ -154,10 +154,10 @@ export function Navbar() {
     cn('rounded-full px-3.5 py-2 text-sm font-semibold transition-colors', isActive ? 'bg-brand-50 text-brand-800' : 'text-ink hover:bg-stone-100');
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center gap-4">
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/90 backdrop-blur-xl">
+      <div className="container-page flex h-[72px] items-center gap-3">
         <Logo />
-        <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Main">
+        <nav className="ml-2 hidden items-center gap-1 md:flex" aria-label="Main">
           <NavLink to="/explore" className={navLink} end>
             Explore
           </NavLink>
@@ -174,7 +174,7 @@ export function Navbar() {
             </DropdownContent>
           </Dropdown>
           <NavLink to="/listings/new" className={navLink}>
-            List your item
+            <span className="flex items-center gap-1.5"><Plus className="size-4" /> List your item</span>
           </NavLink>
         </nav>
 
@@ -247,7 +247,7 @@ export function Navbar() {
       <DialogPrimitive.Root open={mobileOpen} onOpenChange={setMobileOpen}>
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/40 md:hidden" />
-          <DialogPrimitive.Content className="fixed inset-y-0 right-0 z-50 flex w-[85%] max-w-sm flex-col bg-white p-5 shadow-lift data-[state=open]:animate-fade-in md:hidden">
+          <DialogPrimitive.Content className="fixed inset-y-0 right-0 z-50 flex w-[85%] max-w-sm flex-col bg-white p-5 shadow-lift mobile-menu-panel md:hidden">
             <div className="flex items-center justify-between">
               <DialogPrimitive.Title asChild>
                 <span>

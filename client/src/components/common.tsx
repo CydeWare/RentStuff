@@ -20,9 +20,9 @@ import { Select } from './ui/form-controls';
 export function Logo({ className, light }: { className?: string; light?: boolean }) {
   return (
     <Link to="/" className={cn('group inline-flex items-center gap-2', className)} aria-label={`${BRAND.name} home`}>
-      <span className="relative flex size-9 items-center justify-center rounded-xl bg-brand-700 text-lg font-extrabold text-white shadow-sm">
+      <span className="relative flex size-9 items-center justify-center rounded-[13px] bg-brand-700 text-lg font-extrabold text-white shadow-sm transition-transform duration-200 group-hover:-rotate-6">
         {BRAND.name[0]}
-        <span className="absolute bottom-1.5 right-1.5 size-1.5 rounded-full bg-accent-400" />
+        <span className="absolute bottom-1.5 right-1.5 size-1.5 rounded-full bg-lime-300" />
       </span>
       <span className={cn('text-xl font-extrabold tracking-tight', light ? 'text-white' : 'text-ink')}>{BRAND.name.toLowerCase()}</span>
     </Link>

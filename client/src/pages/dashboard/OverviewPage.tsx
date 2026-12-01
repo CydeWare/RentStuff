@@ -11,7 +11,7 @@ import { formatDateRange, formatIDR, timeAgo } from '@/utils/format';
 
 function Stat({ icon: Icon, label, value, hint, to }: { icon: LucideIcon; label: string; value: React.ReactNode; hint?: string; to: string }) {
   return (
-    <Link to={to} className="group rounded-2xl border border-line bg-white p-5 shadow-card transition hover:border-brand-200 hover:shadow-lift">
+    <Link to={to} className="group rounded-[24px] border border-line bg-white p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
       <div className="flex items-center justify-between">
         <span className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
           <Icon className="size-5" />

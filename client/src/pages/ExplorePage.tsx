@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { PackageSearch, Search, SlidersHorizontal, X } from 'lucide-react';
+import { PackageSearch, Search, SlidersHorizontal, X, Compass, Grid2X2 } from 'lucide-react';
 import { listingApi, type SearchParams } from '@/services/endpoints';
 import { errorMessage } from '@/services/api';
 import { useCategories } from '@/hooks/useMeta';
 import { usePreferences } from '@/store/preferences';
 import { ListingCard, ListingCardSkeleton, ListingGrid } from '@/components/ListingCard';
-import { LocationSelect } from '@/components/common';
+import { CategoryIcon, LocationSelect } from '@/components/common';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input, Select, Switch } from '@/components/ui/form-controls';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -135,6 +135,7 @@ function Filters({ params, update }: { params: URLSearchParams; update: (patch: 
 export function ExplorePage() {
   const [params, setParams] = useSearchParams();
   const [mobileFilters, setMobileFilters] = useState(false);
+  const { data: categories = [] } = useCategories();
   const [q, setQ] = useState(params.get('q') ?? '');
 
   useEffect(() => setQ(params.get('q') ?? ''), [params]);
@@ -173,47 +174,62 @@ export function ExplorePage() {
   const activeFilters = FILTER_KEYS.filter((k) => params.get(k)).length;
 
   return (
-    <div className="container-page py-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center">
-        <form
-          role="search"
-          className="relative flex-1"
-          onSubmit={(e) => {
-            e.preventDefault();
-            update({ q: q.trim() || null });
-          }}
-        >
-          <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-stone-400" />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search by item name or keyword"
-            aria-label="Search items"
-            className="h-12 w-full rounded-2xl border border-line bg-white pl-12 pr-28 text-[15px] shadow-card focus:border-brand-500 focus:outline-none focus:ring-3 focus:ring-brand-100"
-          />
-          <Button type="submit" className="absolute right-1.5 top-1.5 h-9">
-            Search
-          </Button>
-        </form>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" className="h-12 lg:hidden" onClick={() => setMobileFilters(true)}>
-            <SlidersHorizontal /> Filters {activeFilters > 0 && <span className="rounded-full bg-brand-700 px-1.5 text-xs text-white">{activeFilters}</span>}
-          </Button>
-          <Select value={search.sort} onChange={(e) => update({ sort: e.target.value })} className="h-12 min-w-48" aria-label="Sort by">
-            {SORTS.map((s) => (
-              <option key={s.value} value={s.value}>
-                Sort: {s.label}
-              </option>
-            ))}
-          </Select>
+    <div className="container-page py-6 sm:py-9">
+      <section className="explore-banner mb-6 rounded-[28px] border border-brand-100 px-5 py-6 sm:px-8 sm:py-8">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-brand-700"><Compass className="size-4" /> Discover & rent</p>
+        <h1 className="mt-3 text-3xl font-extrabold tracking-[-.045em] sm:text-4xl">Find your next rental.</h1>
+        <p className="mb-6 mt-2 text-muted">Everything you need, right when you need it.</p>
+        <div className="flex flex-col gap-3 md:flex-row md:items-center">
+          <form
+            role="search"
+            className="relative flex-1"
+            onSubmit={(e) => {
+              e.preventDefault();
+              update({ q: q.trim() || null });
+            }}
+          >
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-stone-400" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search by item name or keyword"
+              aria-label="Search items"
+              className="h-12 w-full rounded-2xl border border-line bg-white pl-12 pr-28 text-[15px] shadow-card focus:border-brand-500 focus:outline-none focus:ring-3 focus:ring-brand-100"
+            />
+            <Button type="submit" className="absolute right-1.5 top-1.5 h-9">
+              Search
+            </Button>
+          </form>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" className="h-12 lg:hidden" onClick={() => setMobileFilters(true)}>
+              <SlidersHorizontal /> Filters {activeFilters > 0 && <span className="rounded-full bg-brand-700 px-1.5 text-xs text-white">{activeFilters}</span>}
+            </Button>
+            <Select value={search.sort} onChange={(e) => update({ sort: e.target.value })} className="h-12 min-w-0 flex-1 md:min-w-48" aria-label="Sort by">
+              {SORTS.map((s) => (
+                <option key={s.value} value={s.value}>
+                  Sort: {s.label}
+                </option>
+              ))}
+            </Select>
+          </div>
         </div>
-      </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[260px_1fr]">
+      </section>
+      <div className="flex gap-2 overflow-x-auto pb-3" aria-label="Filter by category">
+        <button type="button" aria-pressed={!search.category} onClick={() => update({ category: null })} className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${!search.category ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white hover:border-brand-300'}`}>
+          <Grid2X2 className="size-4" /> All items
+        </button>
+        {categories.map((c) => (
+          <button type="button" key={c.id} aria-pressed={search.category === c.slug} onClick={() => update({ category: search.category === c.slug ? null : c.slug })} className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors ${search.category === c.slug ? 'border-brand-700 bg-brand-700 text-white' : 'border-line bg-white hover:border-brand-300'}`}>
+            <CategoryIcon name={c.icon} className="size-4" /> {c.name}
+          </button>
+        ))}
+      </div>
+      <div className="mt-5 grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
         <aside className="hidden lg:block">
-          <div className="sticky top-24 rounded-2xl border border-line bg-white p-5 shadow-card">
+          <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-[24px] border border-line bg-white p-5 shadow-card">
             <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-bold">Filters</h2>
+              <h2 className="flex items-center gap-2 font-bold"><SlidersHorizontal className="size-4 text-brand-700" /> Filters</h2>
               {activeFilters > 0 && (
                 <button className="text-xs font-semibold text-brand-700 hover:underline" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>
                   Clear all
@@ -225,7 +241,7 @@ export function ExplorePage() {
         </aside>
 
         <div>
-          <div className="mb-5 flex flex-wrap items-center gap-2">
+          <div className="mb-5 flex flex-wrap items-center gap-2" aria-live="polite">
             <p className="text-sm text-muted">
               {isLoading ? 'Searching…' : `${data?.total ?? 0} item${data?.total === 1 ? '' : 's'} available`}
               {search.q && (
@@ -235,6 +251,11 @@ export function ExplorePage() {
                 </>
               )}
             </p>
+            {activeFilters > 0 && (
+              <button type="button" className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800" onClick={() => update(Object.fromEntries(FILTER_KEYS.map((k) => [k, null])))}>
+                {activeFilters} filter{activeFilters === 1 ? '' : 's'} <X className="size-3" />
+              </button>
+            )}
             {search.q && (
               <button className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-semibold" onClick={() => update({ q: null })}>
                 Clear search <X className="size-3" />

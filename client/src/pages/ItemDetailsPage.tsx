@@ -50,7 +50,7 @@ function Gallery({ images, title }: { images: ListingDetail['images']; title: st
   const go = (d: number) => setIndex((i) => (i + d + images.length) % images.length);
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-stone-100">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-stone-100 shadow-card">
         <SafeImage src={current?.imageUrl} alt={`${title} photo ${index + 1}`} className="size-full" />
         {images.length > 1 && (
           <>
@@ -211,7 +211,7 @@ function BookingPanel({ listing }: { listing: ListingDetail }) {
   }
 
   return (
-    <Card className="p-5 sm:p-6">
+    <Card className="rounded-[28px] p-5 shadow-lift sm:p-6">
       <div className="flex items-baseline justify-between">
         <p>
           <span className="text-2xl font-extrabold">{formatIDR(listing.dailyPrice)}</span>

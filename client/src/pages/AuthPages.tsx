@@ -19,7 +19,6 @@ import { useLocations } from '@/hooks/useMeta';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { BRAND } from '@/config/brand';
 
-const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&q=80`;
 
 function safeRedirect(value: string | null) {
   return value && value.startsWith('/') && !value.startsWith('//') ? value : '/dashboard';
@@ -27,20 +26,21 @@ function safeRedirect(value: string | null) {
 
 function AuthShell({ title, subtitle, children }: { title: string; subtitle: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-2">
+    <div className="grid min-h-dvh bg-white lg:grid-cols-[1fr_1fr]">
       <div className="flex flex-col px-6 py-8 sm:px-12">
         <Logo />
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
-          <h1 className="text-3xl font-extrabold tracking-tight">{title}</h1>
+          <h1 className="text-4xl font-extrabold tracking-[-.045em]">{title}</h1>
           <p className="mt-2 text-muted">{subtitle}</p>
           <div className="mt-8">{children}</div>
         </div>
       </div>
-      <div className="relative hidden lg:block">
-        <img src={unsplash('1504280390367-361c6d9f38f4')} alt="" className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-900/80 via-brand-900/20 to-transparent" />
-        <div className="absolute bottom-12 left-12 right-12 text-white">
-          <p className="text-3xl font-extrabold leading-tight">{BRAND.tagline}</p>
+      <div className="relative m-4 hidden overflow-hidden rounded-[32px] bg-brand-900 lg:block">
+        <img src="/images/camp.jpg" alt="" className="absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/30 to-transparent" />
+        <div className="absolute bottom-12 left-12 right-12 animate-fade-in text-white">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-lime-300">The good kind of sharing</p>
+          <p className="max-w-lg text-5xl font-extrabold leading-[1.05] tracking-[-.045em]">{BRAND.tagline}</p>
           <p className="mt-3 max-w-md text-brand-100">Join neighbours across Jakarta who share cameras, camping gear, tools and more.</p>
         </div>
       </div>

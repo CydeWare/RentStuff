@@ -121,7 +121,7 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-14 text-center', className)}>
+    <div className={cn('flex flex-col items-center justify-center rounded-[26px] border border-dashed border-brand-200 bg-white px-6 py-14 text-center', className)}>
       <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
         <Icon className="size-6" />
       </div>
@@ -148,10 +148,10 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 
 /** Image with graceful fallback when the URL fails to load. */
 export function SafeImage({ src, alt, className }: { src?: string | null; alt: string; className?: string }) {
-  const [failed, setFailed] = React.useState(false);
-  if (!src || failed) {
+  const [failedSrc, setFailedSrc] = React.useState<string | null>(null);
+  if (!src || failedSrc === src) {
     return (
-      <div className={cn('flex items-center justify-center bg-gradient-to-br from-stone-100 to-stone-200 text-stone-400', className)} aria-label={alt}>
+      <div className={cn('flex items-center justify-center bg-gradient-to-br from-stone-100 to-stone-200 text-stone-400', className)} role="img" aria-label={alt}>
         <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth="1.5">
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <circle cx="9" cy="10" r="2" />
@@ -160,14 +160,14 @@ export function SafeImage({ src, alt, className }: { src?: string | null; alt: s
       </div>
     );
   }
-  return <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} className={cn('object-cover', className)} />;
+  return <img src={src} alt={alt} loading="lazy" onError={() => setFailedSrc(src)} className={cn('object-cover', className)} />;
 }
 
 export function PageHeader({ title, description, actions }: { title: string; description?: React.ReactNode; actions?: React.ReactNode }) {
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-extrabold tracking-tight">{title}</h1>
+        <h1 className="text-3xl font-extrabold tracking-[-.035em]">{title}</h1>
         {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex gap-2">{actions}</div>}
